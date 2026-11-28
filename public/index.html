@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f1" />
+    <title>Verify your email | Skills Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="story-panel" aria-label="Skills Pulse introduction">
+        <a class="brand" href="/" aria-label="Skills Pulse home">
+          <span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span>skills<span class="brand-light">pulse</span></span>
+        </a>
+        <div class="story-copy">
+          <p class="eyebrow">
+            <span class="live-dot"></span> YOUR NEXT MOVE STARTS HERE
+          </p>
+          <h1>See what’s next.<br /><span>Be ready for it.</span></h1>
+          <p class="story-description">
+            A clearer view of the skills, roles, and opportunities shaping your
+            future.
+          </p>
+          <div class="signal-card" aria-hidden="true">
+            <div class="signal-topline">
+              <span>OPPORTUNITY SIGNAL</span
+              ><span class="signal-period">THIS WEEK <span>↗</span></span>
+            </div>
+            <div class="signal-chart">
+              <span class="chart-line chart-line-one"></span>
+              <span class="chart-line chart-line-two"></span>
+              <svg viewBox="0 0 480 112" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                    <stop
+                      offset="0"
+                      stop-color="#b9ef70"
+                      stop-opacity=".28"
+                    ></stop>
+                    <stop
+                      offset="1"
+                      stop-color="#b9ef70"
+                      stop-opacity="0"
+                    ></stop>
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 90 C32 86 45 68 76 75 S120 88 150 62 S190 63 219 55 S260 69 290 43 S333 55 361 34 S401 41 426 18 S458 25 480 9 L480 112 L0 112 Z"
+                  fill="url(#area)"
+                ></path>
+                <path
+                  d="M0 90 C32 86 45 68 76 75 S120 88 150 62 S190 63 219 55 S260 69 290 43 S333 55 361 34 S401 41 426 18 S458 25 480 9"
+                  fill="none"
+                  stroke="#b9ef70"
+                  stroke-width="2.5"
+                  vector-effect="non-scaling-stroke"
+                ></path>
+                <circle
+                  cx="426"
+                  cy="18"
+                  r="5"
+                  fill="#b9ef70"
+                  stroke="#17211b"
+                  stroke-width="3"
+                  vector-effect="non-scaling-stroke"
+                ></circle>
+              </svg>
+            </div>
+            <div class="signal-foot">
+              <strong>AI &amp; data skills</strong><span>Rising demand</span>
+            </div>
+          </div>
+        </div>
+        <p class="panel-footer">A smarter pulse on what’s ahead.</p>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+      </section>
+
+      <section class="form-panel" aria-label="Email verification">
+        <div class="form-wrap">
+          <div class="mobile-brand brand" aria-hidden="true">
+            <span class="brand-mark"
+              ><span></span><span></span><span></span
+            ></span>
+            <span>skills<span class="brand-light">pulse</span></span>
+          </div>
+          <div class="step-label">
+            <span class="step-number" id="step-number">01</span
+            ><span id="step-caption">CREATE YOUR ACCOUNT</span>
+          </div>
+          <form id="details-form" novalidate>
+            <h2>Let’s get you<br />started.</h2>
+            <p class="form-intro">
+              Create your Skills Pulse account. We’ll send a one-time code to
+              confirm it’s you.
+            </p>
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="e.g. Alex Morgan"
+              minlength="2"
+              maxlength="80"
+              required
+            />
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              maxlength="254"
+              required
+            />
+            <button class="primary-button" type="submit">
+              <span>Send verification code</span
+              ><span aria-hidden="true">↗</span>
+            </button>
+            <p class="form-note">
+              <span class="lock-icon" aria-hidden="true">⌑</span> Your details
+              stay private and secure.
+            </p>
+          </form>
+
+          <form id="otp-form" class="hidden" novalidate>
+            <h2>Check your<br />inbox.</h2>
+            <p class="form-intro">
+              Enter the 6-digit code we sent to
+              <strong id="sent-email"></strong>. It expires in 5 minutes.
+            </p>
+            <label for="otp">Verification code</label>
+            <input
+              id="otp"
+              name="otp"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="000000"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              required
+            />
+            <button class="primary-button" type="submit">
+              <span>Verify email</span><span aria-hidden="true">↗</span>
+            </button>
+            <div class="resend-row">
+              <span>Didn’t get the email?</span
+              ><button id="resend-button" class="text-button" type="button">
+                Resend code
+              </button>
+            </div>
+            <button id="change-email" class="back-button" type="button">
+              ← Change name or email
+            </button>
+          </form>
+
+          <div id="success-panel" class="hidden" role="status">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h2>You’re all<br />set.</h2>
+            <p class="form-intro">
+              Your email is verified. Your Skills Pulse account is ready for
+              what comes next.
+            </p>
+          </div>
+          <p
+            id="status-message"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <p class="legal-copy">
+            By continuing, you agree to our <a href="#terms">Terms</a> and
+            <a href="#privacy">Privacy Policy</a>.
+          </p>
+        </div>
+        <div class="page-index">
+          <span>SKILLS PULSE</span><span>01 / 03</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
