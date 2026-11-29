@@ -16,7 +16,9 @@ A small email sign-up app built with Express, MongoDB, and Nodemailer. A visitor
 - MongoDB locally or a MongoDB Atlas connection string
 - A Gmail account with 2-Step Verification and an App Password, or another SMTP account
 
-## Setup
+## 
+ goood day 
+ 
 
 1. Install dependencies:
 
